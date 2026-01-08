@@ -4,7 +4,7 @@ import "fmt"
 
 const Size = 3
 
-//prints a [3][3] board
+// prints a [3][3] board
 func boardIs(board [][]string) {
 	for i := 0; i < Size; i++ {
 		for j := 0; j < Size; j++ {
@@ -14,7 +14,7 @@ func boardIs(board [][]string) {
 	}
 }
 
-//check win probabilities
+// check win probabilities
 func checkwin(board [][]string, Player string) bool {
 	//win chances for Rows and Columns
 	for i := 0; i < Size; i++ {
@@ -36,7 +36,7 @@ func checkwin(board [][]string, Player string) bool {
 
 }
 
-//Draw condition
+// Draw condition
 func isDraw(board [][]string) bool {
 	for i := 0; i < Size; i++ {
 		for j := 0; j < Size; j++ {
@@ -48,7 +48,7 @@ func isDraw(board [][]string) bool {
 	return true
 }
 
-//kinda main func that wraps the program
+// kinda main func that wraps the program
 func TicTacToe() {
 	board := [][]string{
 		{"1", "2", "3"},
@@ -56,6 +56,7 @@ func TicTacToe() {
 		{"7", "8", "9"},
 	}
 	Player := "X"
+
 	for {
 		boardIs(board)
 		//Takes player choice
@@ -68,6 +69,7 @@ func TicTacToe() {
 			fmt.Println("Invalid move.")
 			continue
 		}
+
 		//convert 1D number to 2D matrix
 		//takes move and finds the cordinate[i][j]
 		row := (move - 1) / Size
@@ -77,7 +79,9 @@ func TicTacToe() {
 			fmt.Println("Already taken.")
 			continue
 		}
+
 		board[row][col] = Player
+
 		//check win condition
 		if checkwin(board, Player) {
 			boardIs(board)
